@@ -16,7 +16,7 @@ NITTC\{[A-Za-z0-9_!@#$%^&*+\-=/?:;,.]+\}
 ## flag
 
 ```
-NITTC{shift_overwrite_overwrite_and_win!!!ty_4_playing_my_puzzles!!}
+NITTC{shift_overwrite_overwrite_and_win!!!ty_4_playing_my_puzzles!!!}
 ```
 
 ## deploy

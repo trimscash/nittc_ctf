@@ -16,7 +16,7 @@ NITTC\{[A-Za-z0-9_!@#$%^&*+\-=/?:;,.]+\}
 ## flag
 
 ```
-NITTC{overflow_shift_and_win!!!!!}
+NITTC{overflow_shift_and_win!!!!!!}
 ```
 
 ## deploy
