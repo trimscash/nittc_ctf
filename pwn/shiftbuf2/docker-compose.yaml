@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "10002:5000"
+    privileged: true
+    restart: unless-stopped
