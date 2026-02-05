@@ -4,16 +4,16 @@
 #include <unistd.h>
 
 void vuln(void) {
-	char buf[0x20];
-	char* swap_point = &buf[0x20];	// !?
+	char buf[0x40];
+	char* swap_point = &buf[0x40];	// !?
 
 	printf("swap point is %p\n", swap_point);
 	printf("buf input: ");
-	read(0, buf, 0x20);
+	read(0, buf, 0x40);
 
 	printf("swapping..\n");
 
-	for (int i = 0; i < 20; i++)  // ?
+	for (int i = 0; i < 0x30; i++)	// ?
 	{
 		char temp = buf[i];
 		buf[i] = swap_point[i];
